@@ -15,8 +15,8 @@ class AuthController extends Controller
         if( !$user or !Hash::check($request->password, $user->password) ){
             return response()->json([
                 'ok' => false,
-                'message' => 'Email for passwrod is incorrect'
-            ]);
+                'message' => 'Email or password is incorrect'
+            ], 401);
         }
         return response()->json([
             'ok' => true,
@@ -36,9 +36,17 @@ class AuthController extends Controller
             'password' => Hash::make($validated_data['password']),
         ]);
 
-        return response()->json([
+        return response($status = 401)->json([
             'ok' => true,
             'token' => $this->generateAuthToken($user)
+        ]);
+    }
+
+    public function logout(Request $request){
+        $request->user()->currentAccessToken()->delete();
+        return response()->json([
+            'ok' => true,
+            'message' => 'logged out successfully'
         ]);
     }
 
