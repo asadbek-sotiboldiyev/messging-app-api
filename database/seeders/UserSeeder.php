@@ -16,7 +16,7 @@ class UserSeeder extends Seeder
     {
         $admin = User::create([
             'name' => 'Admin',
-            'email' => 'admin@t.t',
+            'email' => 'admin@example.com',
             'password' => Hash::make('1')
         ]);
         User::factory()->count(15)->create();

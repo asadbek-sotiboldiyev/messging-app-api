@@ -13,7 +13,7 @@ Route::prefix('/auth')->group(function () {
 });
 
 Route::prefix('/user')->group(function () {
-    Route::get('/', [UserController::class, 'index'])->middleware('auth:sanctum');
+    Route::get('/getMe', [UserController::class, 'index'])->middleware('auth:sanctum');
     Route::get('/chats', [UserController::class, 'chats']);
     Route::get('/{id}', [UserController::class, 'get_user']);
     Route::get('/{id}/messages', [UserController::class, 'messages']);
